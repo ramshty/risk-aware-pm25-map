@@ -1,0 +1,45 @@
+{
+  "project": "risk-aware-pm25-map",
+  "train_rows": 15189,
+  "test_rows": 3311,
+  "validation_fraction": 0.2,
+  "seed": 0,
+  "config": {
+    "n_clusters": 12,
+    "noise_std": 0.1,
+    "residential_uplift": 1.44,
+    "gp_restarts_optimizer": 0,
+    "grid_points": 220
+  },
+  "metrics": {
+    "weighted_mse": 60.976154791912386,
+    "mse": 9.488987373996027,
+    "rmse": 3.0804199996097976,
+    "mae": 2.2078790993455204,
+    "mean_prediction": 33.89613200890141,
+    "mean_target": 33.57083332129297,
+    "residential_mse": 8.867207035982808,
+    "non_residential_mse": 10.021128029803306
+  },
+  "analysis": {
+    "default_uplift": 1.44,
+    "best_uplift_on_sweep": 3.0,
+    "best_weighted_mse_on_sweep": 43.085527014831015,
+    "default_weighted_mse_on_sweep": 61.557419921101456
+  },
+  "timing": {
+    "wall_clock_seconds": 34.46
+  },
+  "artifacts": {
+    "holdout_metrics": "docs/assets/holdout_metrics.json",
+    "test_predictions": "docs/assets/test_predictions.csv",
+    "holdout_diagnostics": "docs/assets/holdout_diagnostics.png",
+    "uplift_sweep": "docs/assets/uplift_sweep.png",
+    "prediction_surfaces": "docs/assets/pm25_surfaces.png"
+  },
+  "notes": [
+    "This is a spatial interpolation experiment, not a real-time forecasting system.",
+    "The residential flag is used to apply a conservative uplift at prediction time.",
+    "train_x.csv and test_x.csv contain a third feature column even though their headers only list lon and lat."
+  ]
+}
